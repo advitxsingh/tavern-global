@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
   'use strict';
 
   const CONVEX_URL = 'https://polite-goose-568.convex.cloud';

@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
   'use strict';
 
   const glow = document.getElementById('cursorGlow');

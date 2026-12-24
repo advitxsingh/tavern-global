@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
   'use strict';
 
   const FLIP_DURATION_MS = 440;
