@@ -1,4 +1,4 @@
-﻿﻿(() => {
+﻿(() => {
   'use strict';
 
   // Update top-right Join pill if user is already signed in

@@ -1,4 +1,4 @@
-﻿﻿(() => {
+﻿(() => {
   'use strict';
 
   const STORAGE_KEY = 'tavern_sounds_mix_v1';
