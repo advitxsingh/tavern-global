@@ -1,0 +1,158 @@
+﻿﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sounds · Tavern Global</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="sounds.css" />
+</head>
+<body>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="/">Tavern Global</a>
+    <nav class="topnav">
+      <a class="nav-link" href="/clock">/clock</a>
+      <a class="nav-link nav-link--pill" id="joinNavBtn" href="/join">Join</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero reveal">
+      <div class="hero-left">
+        <span class="eyebrow">Second Release · /sounds</span>
+        <h1 class="title">Ambient Soundscapes</h1>
+        <p class="subtitle">
+          Layer rain, fireplace crackle, brown noise, and night wind—synthesized live in your browser with zero loops or seams.
+        </p>
+      </div>
+
+      <div class="master-box">
+        <button class="master-btn" id="masterToggleBtn" type="button" aria-pressed="false">
+          <span class="master-dot" aria-hidden="true"></span>
+          <span id="masterBtnLabel">Play Mix</span>
+        </button>
+        <label class="master-vol">
+          <span>Master</span>
+          <input type="range" id="masterVolume" min="0" max="100" value="75" />
+        </label>
+      </div>
+    </section>
+
+    <section class="presets reveal" style="--delay: 80ms" aria-label="Sound presets">
+      <button class="preset-btn" data-mix="rainy">Rainy Night</button>
+      <button class="preset-btn" data-mix="focus">Deep Focus</button>
+      <button class="preset-btn" data-mix="fireside">Fireside</button>
+      <button class="preset-btn" data-mix="mute">Clear All</button>
+    </section>
+
+    <section class="mixer-grid reveal" style="--delay: 140ms">
+      <article class="channel-card" data-channel="rain">
+        <div class="channel-head">
+          <div class="channel-info">
+            <div class="channel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path>
+                <path d="M8 19v2"></path>
+                <path d="M12 19v2"></path>
+                <path d="M16 19v2"></path>
+              </svg>
+            </div>
+            <div>
+              <h2>Rain on Window</h2>
+              <span class="channel-desc">Steady rainfall &amp; soft droplets</span>
+            </div>
+          </div>
+          <button class="ch-toggle" type="button" aria-pressed="false">Off</button>
+        </div>
+        <div class="channel-slider">
+          <input type="range" min="0" max="100" value="55" aria-label="Rain volume" />
+          <span class="vol-val">55%</span>
+        </div>
+      </article>
+
+      <article class="channel-card" data-channel="fire">
+        <div class="channel-head">
+          <div class="channel-info">
+            <div class="channel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+              </svg>
+            </div>
+            <div>
+              <h2>Fireplace</h2>
+              <span class="channel-desc">Warm hearth &amp; gentle crackle</span>
+            </div>
+          </div>
+          <button class="ch-toggle" type="button" aria-pressed="false">Off</button>
+        </div>
+        <div class="channel-slider">
+          <input type="range" min="0" max="100" value="40" aria-label="Fireplace volume" />
+          <span class="vol-val">40%</span>
+        </div>
+      </article>
+
+      <article class="channel-card" data-channel="brown">
+        <div class="channel-head">
+          <div class="channel-info">
+            <div class="channel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12h3l2-6 4 12 3-8 2 2h6"></path>
+              </svg>
+            </div>
+            <div>
+              <h2>Brown Noise</h2>
+              <span class="channel-desc">Deep low-frequency focus blanket</span>
+            </div>
+          </div>
+          <button class="ch-toggle" type="button" aria-pressed="false">Off</button>
+        </div>
+        <div class="channel-slider">
+          <input type="range" min="0" max="100" value="45" aria-label="Brown noise volume" />
+          <span class="vol-val">45%</span>
+        </div>
+      </article>
+
+      <article class="channel-card" data-channel="wind">
+        <div class="channel-head">
+          <div class="channel-info">
+            <div class="channel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"></path>
+                <path d="M9.6 4.6A2 2 0 1 1 11 8H2"></path>
+                <path d="M12.6 19.4A2 2 0 1 0 14 16H2"></path>
+              </svg>
+            </div>
+            <div>
+              <h2>Night Air</h2>
+              <span class="channel-desc">Slow drifting evening breeze</span>
+            </div>
+          </div>
+          <button class="ch-toggle" type="button" aria-pressed="false">Off</button>
+        </div>
+        <div class="channel-slider">
+          <input type="range" min="0" max="100" value="35" aria-label="Night air volume" />
+          <span class="vol-val">35%</span>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Tavern Global · Release 02</span>
+    <a href="/clock">Open Flip Clock</a>
+  </footer>
+
+  <script src="tavern-convex.js"></script>
+  <script src="sounds.js"></script>
+</body>
+</html>
+
+

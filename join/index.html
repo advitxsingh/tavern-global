@@ -1,0 +1,141 @@
+﻿﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join · Tavern Global</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="join.css" />
+</head>
+<body>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="back-link" href="/">Tavern Global</a>
+    <a class="clock-link" href="/clock">Open /clock</a>
+  </header>
+
+  <main class="stage">
+    <!-- 1. Sign In / Create Account Card -->
+    <section class="card reveal" id="authCard">
+      <div class="card-head">
+        <span class="eyebrow">Tavern Global</span>
+        <h1 class="title" id="authTitle">Join the Tavern</h1>
+        <p class="subtitle" id="authSubtitle">Sign in or create an account with just a username and password.</p>
+      </div>
+
+      <div class="mode-tabs" role="tablist" aria-label="Authentication mode">
+        <button class="tab-btn is-active" id="tabSignUp" type="button" role="tab" aria-selected="true">Create Account</button>
+        <button class="tab-btn" id="tabSignIn" type="button" role="tab" aria-selected="false">Sign In</button>
+      </div>
+
+      <form class="form" id="authForm">
+        <label class="field">
+          <span>Username</span>
+          <input
+            type="text"
+            id="usernameInput"
+            autocomplete="username"
+            placeholder="e.g. advit"
+            minlength="3"
+            maxlength="24"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span>Password</span>
+          <input
+            type="password"
+            id="passwordInput"
+            autocomplete="current-password"
+            placeholder="At least 4 characters"
+            minlength="4"
+            required
+          />
+        </label>
+
+        <p class="error-msg" id="authError" hidden></p>
+
+        <button class="submit-btn" id="authSubmitBtn" type="submit">Create Account</button>
+      </form>
+    </section>
+
+    <!-- 2. Onboarding Card (after creating account) -->
+    <section class="card reveal" id="onboardCard" hidden>
+      <div class="card-head">
+        <span class="eyebrow">Welcome</span>
+        <h1 class="title">Tell us about you</h1>
+        <p class="subtitle">Set up your profile so your study log and preferences stay synced everywhere.</p>
+      </div>
+
+      <form class="form" id="onboardForm">
+        <label class="field">
+          <span>Your Name</span>
+          <input
+            type="text"
+            id="nameInput"
+            placeholder="What should we call you?"
+            maxlength="40"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span>What are you studying or building?</span>
+          <input
+            type="text"
+            id="focusInput"
+            placeholder="e.g. Physics, DSA, Design"
+            maxlength="60"
+          />
+        </label>
+
+        <label class="field">
+          <span>Focus Goal (optional)</span>
+          <input
+            type="text"
+            id="goalInput"
+            placeholder="e.g. 2 hours of deep focus daily"
+            maxlength="80"
+          />
+        </label>
+
+        <p class="error-msg" id="onboardError" hidden></p>
+
+        <button class="submit-btn" id="onboardSubmitBtn" type="submit">Save &amp; Continue</button>
+      </form>
+    </section>
+
+    <!-- 3. Signed-in Profile Card -->
+    <section class="card reveal" id="profileCard" hidden>
+      <div class="card-head">
+        <span class="eyebrow" id="profileHandle">@username</span>
+        <h1 class="title" id="profileName">Welcome back</h1>
+        <p class="subtitle" id="profileMeta">Your study log and clock settings sync automatically to Convex.</p>
+      </div>
+
+      <div class="profile-details" id="profileDetails"></div>
+
+      <div class="profile-actions">
+        <a class="submit-btn submit-btn--link" href="/clock">Open Flip Clock</a>
+        <div class="secondary-row">
+          <button class="ghost-btn" id="editProfileBtn" type="button">Edit Profile</button>
+          <button class="ghost-btn ghost-btn--danger" id="signOutBtn" type="button">Sign Out</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="tavern-convex.js"></script>
+  <script src="join.js"></script>
+</body>
+</html>
+
+

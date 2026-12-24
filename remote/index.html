@@ -1,0 +1,269 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e0e0f" />
+  <title>Fire TV Remote — FireDeck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0e0e0f;
+      --surface: #161618;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --ink: #f2f0eb;
+      --muted: #8e8c86;
+      --accent: #e0a14a;
+      --sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+      --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100dvh;
+      background:
+        radial-gradient(640px 360px at 50% -140px, rgba(224, 161, 74, 0.12), transparent 65%),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 20px 56px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 560px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 48px;
+      font-size: 14px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 140ms ease;
+    }
+
+    nav a:hover { color: var(--ink); }
+    nav .brand { color: var(--ink); font-weight: 500; }
+
+    h1 {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(42px, 8vw, 58px);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .lead {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 48ch;
+      margin-bottom: 32px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .primary-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #140f06;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: transform 100ms ease, filter 140ms ease;
+      margin-bottom: 18px;
+    }
+
+    .primary-btn:hover { filter: brightness(1.06); }
+    .primary-btn:active { transform: scale(0.985); }
+
+    .primary-btn span.url {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0.78;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .ip-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .ip-input {
+      flex: 1;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0b0b0c;
+      color: var(--ink);
+      padding: 0 12px;
+      font-family: var(--mono);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .ip-input:focus { border-color: var(--accent); }
+
+    .save-btn {
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 140ms ease;
+    }
+
+    .save-btn:hover { background: rgba(255, 255, 255, 0.06); }
+
+    .note {
+      margin-top: 14px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .links {
+      border-top: 1px solid var(--line);
+    }
+
+    .link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 2px;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+      transition: color 140ms ease;
+    }
+
+    .link-row:hover { color: var(--accent); }
+    .link-row span.meta { color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a href="https://advitxsingh.vercel.app" class="brand">Advit Singh</a>
+      <a href="/">Tavern Global</a>
+    </nav>
+
+    <h1>Fire TV Remote</h1>
+    <p class="lead">
+      Opens your self-hosted FireDeck pocket remote directly over home Wi-Fi — no laptop or cloud bridge required.
+    </p>
+
+    <div class="panel">
+      <a id="openRemote" href="http://192.168.1.4:8765/" class="primary-btn">
+        <span>Open Pocket Remote</span>
+        <span class="url" id="urlLabel">192.168.1.4:8765</span>
+      </a>
+
+      <label class="field-label" for="addrInput">Fire TV address (saved in this browser)</label>
+      <div class="ip-row">
+        <input id="addrInput" class="ip-input" type="text" value="http://192.168.1.4:8765/" spellcheck="false" />
+        <button class="save-btn" id="saveBtn" type="button">Update</button>
+      </div>
+
+      <p class="note">
+        Make sure your phone or laptop is connected to the same Wi-Fi network as the Fire TV. If the Fire TV changes IP, update the address above.
+      </p>
+    </div>
+
+    <div class="links">
+      <a href="https://github.com/advitxsingh/firedeck" target="_blank" rel="noopener noreferrer" class="link-row">
+        <span>FireDeck source code</span>
+        <span class="meta">GitHub</span>
+      </a>
+      <a href="https://advitxsingh.vercel.app" class="link-row">
+        <span>Back to homepage</span>
+        <span class="meta">advitxsingh.vercel.app</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const KEY = "firedeck_remote_url";
+    const DEFAULT_URL = "http://192.168.1.4:8765/";
+    const input = document.getElementById("addrInput");
+    const link = document.getElementById("openRemote");
+    const label = document.getElementById("urlLabel");
+    const btn = document.getElementById("saveBtn");
+
+    function normalize(raw) {
+      let s = (raw || "").trim();
+      if (!s) return DEFAULT_URL;
+      if (!/^https?:\/\//i.test(s)) s = "http://" + s;
+      if (!s.endsWith("/")) s += "/";
+      return s;
+    }
+
+    function apply(url) {
+      const clean = normalize(url);
+      input.value = clean;
+      link.href = clean;
+      label.textContent = clean.replace(/^https?:\/\//i, "").replace(/\/$/, "");
+    }
+
+    try { apply(localStorage.getItem(KEY) || DEFAULT_URL); } catch (e) { apply(DEFAULT_URL); }
+
+    btn.addEventListener("click", () => {
+      const clean = normalize(input.value);
+      apply(clean);
+      try { localStorage.setItem(KEY, clean); } catch (e) {}
+      btn.textContent = "Saved";
+      setTimeout(() => { btn.textContent = "Update"; }, 1400);
+    });
+
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") btn.click();
+    });
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,175 @@
+﻿﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tavern Global</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="tavern.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <header class="floating-nav">
+    <a class="join-pill" id="joinNavBtn" href="/join">Join</a>
+  </header>
+
+  <!-- Hero Scroll Stage: Introducing Tavern Global -->
+  <div class="scroll-track" id="scrollTrack">
+    <section class="sticky-stage" aria-label="Introduction">
+      <div class="perspective-grid" id="perspectiveGrid" aria-hidden="true"></div>
+      <div class="ambient-orb" id="ambientOrb" aria-hidden="true"></div>
+
+      <div class="centerpiece">
+        <span class="intro-word reveal" id="introWord">Introducing</span>
+        <h1 class="brand-word reveal" id="brandWord">Tavern Global</h1>
+        <div class="horizon-rule" id="horizonRule" aria-hidden="true"></div>
+      </div>
+
+      <div class="scroll-cue" id="scrollCue" aria-hidden="true">
+        <span>Scroll</span>
+        <div class="cue-line"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Detailed Clock Showcase revealed on scroll -->
+  <main class="clock-showcase" id="clock">
+    <section class="showcase-intro scroll-reveal">
+      <div class="showcase-copy">
+        <span class="eyebrow">First Release · /clock</span>
+        <h2 class="showcase-title">
+          A mechanical split-flap clock built for deep focus.
+        </h2>
+        <div class="showcase-actions">
+          <a class="btn btn--primary" href="/clock">Open Flip Clock</a>
+          <a class="btn btn--ghost" href="#details">Read the details</a>
+        </div>
+      </div>
+
+      <!-- Live Slate Mini Flip Clock -->
+      <a class="mini-stage" href="/clock" aria-label="Launch Flip Clock">
+        <div class="mini-stage-top">
+          <span>Live Preview</span>
+          <span class="mini-stage-route">/clock</span>
+        </div>
+        <div class="mini-clock">
+          <div class="mini-group">
+            <div class="mini-card" data-unit="h1">
+              <div class="mini-face mini-top"><span>0</span></div>
+              <div class="mini-face mini-bottom"><span>0</span></div>
+              <div class="mini-hinge"></div>
+            </div>
+            <div class="mini-card" data-unit="h2">
+              <div class="mini-face mini-top"><span>0</span></div>
+              <div class="mini-face mini-bottom"><span>0</span></div>
+              <div class="mini-hinge"></div>
+            </div>
+          </div>
+          <div class="mini-group">
+            <div class="mini-card" data-unit="m1">
+              <div class="mini-face mini-top"><span>0</span></div>
+              <div class="mini-face mini-bottom"><span>0</span></div>
+              <div class="mini-hinge"></div>
+            </div>
+            <div class="mini-card" data-unit="m2">
+              <div class="mini-face mini-top"><span>0</span></div>
+              <div class="mini-face mini-bottom"><span>0</span></div>
+              <div class="mini-hinge"></div>
+            </div>
+          </div>
+          <div class="mini-group mini-group--sec">
+            <div class="mini-card mini-card--sm" data-unit="s1">
+              <div class="mini-face mini-top"><span>0</span></div>
+              <div class="mini-face mini-bottom"><span>0</span></div>
+              <div class="mini-hinge"></div>
+            </div>
+            <div class="mini-card mini-card--sm" data-unit="s2">
+              <div class="mini-face mini-top"><span>0</span></div>
+              <div class="mini-face mini-bottom"><span>0</span></div>
+              <div class="mini-hinge"></div>
+            </div>
+          </div>
+        </div>
+        <div class="mini-stage-bottom">
+          <span id="previewDate">Local time</span>
+          <span>Noir · Slate · Ivory</span>
+        </div>
+      </a>
+    </section>
+
+    <section class="details-grid" id="details">
+      <article class="detail-card scroll-reveal" style="--delay: 0ms">
+        <div class="detail-index">01</div>
+        <h3>True 3D Split-Flap Physics</h3>
+        <p>
+          Every digit sits on a two-piece mechanical card with a center hinge, side pins, and dynamic shadow shading as the top flap folds down.
+        </p>
+        <ul class="detail-list">
+          <li><strong>3 Curated Themes:</strong> Noir, Slate, and warm Ivory.</li>
+          <li><strong>Flexible Display:</strong> Toggle 24h / 12h (with AM/PM badge), seconds cards, and date line.</li>
+          <li><strong>Fullscreen Focus:</strong> Bottom dock automatically fades out after inactivity.</li>
+          <li><strong>Mechanical Clicks:</strong> Optional synthesized Web Audio flap snap on every tick.</li>
+        </ul>
+      </article>
+
+      <article class="detail-card scroll-reveal" style="--delay: 100ms">
+        <div class="detail-index">02</div>
+        <h3>Countdown &amp; OG Acoustic Alarms</h3>
+        <p>
+          Switch to Countdown mode for quick sprints or custom timers tracked accurately against system timestamps so it never drifts.
+        </p>
+        <ul class="detail-list">
+          <li><strong>Instant Presets:</strong> One-tap 5m, 15m, 25m, and 60m blocks plus custom H:M:S input.</li>
+          <li><strong>Real OG Ringtones:</strong> Choose between the classic <em>Airtel</em> signature tune and the <em>Nokia</em> OG tune in Options.</li>
+          <li><strong>Continuous Ring:</strong> Loops continuously when time is up until you hit <em>Stop Alarm</em> or <em>Reset</em>.</li>
+        </ul>
+      </article>
+
+      <article class="detail-card scroll-reveal" style="--delay: 200ms">
+        <div class="detail-index">03</div>
+        <h3>Study Mode &amp; Local Session Log</h3>
+        <p>
+          Built for late-night study blocks without accounts or cloud clutter—everything you study is counted and stored privately in your browser.
+        </p>
+        <ul class="detail-list">
+          <li><strong>Named Sessions:</strong> Type what you are studying (e.g. <em>Physics</em>, <em>DSA</em>) and pick 25m or 60m.</li>
+          <li><strong>Reload-Safe Progress:</strong> Active study timers and elapsed seconds persist in <code>localStorage</code> even if you refresh.</li>
+          <li><strong>Study Log:</strong> View today's total studied time and a complete history of completed or saved sessions.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="bottom-cta scroll-reveal">
+      <div class="bottom-cta-inner">
+        <div>
+          <span class="eyebrow">Second Release · /sounds</span>
+          <h3>Ambient Soundscapes</h3>
+          <p>Layer rain on window, fireplace crackle, brown noise, and night air—synthesized live in your browser.</p>
+        </div>
+        <a class="btn btn--primary" href="/sounds">Open /sounds</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Tavern Global</span>
+    <div style="display:flex;gap:16px">
+      <a href="/clock">/clock</a>
+      <a href="/sounds">/sounds</a>
+      <a href="/join">/join</a>
+    </div>
+  </footer>
+
+  <script src="tavern-convex.js"></script>
+  <script src="tavern.js"></script>
+</body>
+</html>
+
+

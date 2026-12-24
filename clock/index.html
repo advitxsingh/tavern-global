@@ -1,0 +1,275 @@
+﻿﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flip Clock</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="noir">
+  <main class="stage" id="stage">
+    <div class="clock-wrapper" id="clockWrapper" aria-live="off">
+      <!-- Hours -->
+      <div class="digit-group" aria-label="Hours">
+        <div class="flip-card" data-unit="h1">
+          <div class="card-face card-top"><span class="digit">0</span></div>
+          <div class="card-face card-bottom"><span class="digit">0</span></div>
+          <div class="hinge"></div>
+          <span class="period-badge" id="periodBadge" hidden>AM</span>
+        </div>
+        <div class="flip-card" data-unit="h2">
+          <div class="card-face card-top"><span class="digit">0</span></div>
+          <div class="card-face card-bottom"><span class="digit">0</span></div>
+          <div class="hinge"></div>
+        </div>
+      </div>
+
+      <!-- Minutes -->
+      <div class="digit-group" aria-label="Minutes">
+        <div class="flip-card" data-unit="m1">
+          <div class="card-face card-top"><span class="digit">0</span></div>
+          <div class="card-face card-bottom"><span class="digit">0</span></div>
+          <div class="hinge"></div>
+        </div>
+        <div class="flip-card" data-unit="m2">
+          <div class="card-face card-top"><span class="digit">0</span></div>
+          <div class="card-face card-bottom"><span class="digit">0</span></div>
+          <div class="hinge"></div>
+        </div>
+      </div>
+
+      <!-- Seconds (smaller, baseline-aligned on the right) -->
+      <div class="digit-group digit-group--seconds" id="secondsGroup" aria-label="Seconds">
+        <div class="flip-card flip-card--sm" data-unit="s1">
+          <div class="card-face card-top"><span class="digit">0</span></div>
+          <div class="card-face card-bottom"><span class="digit">0</span></div>
+          <div class="hinge"></div>
+        </div>
+        <div class="flip-card flip-card--sm" data-unit="s2">
+          <div class="card-face card-top"><span class="digit">0</span></div>
+          <div class="card-face card-bottom"><span class="digit">0</span></div>
+          <div class="hinge"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle date / countdown status line -->
+    <div class="status-line" id="statusLine"></div>
+
+    <!-- Countdown controls (visible only in Countdown mode) -->
+    <div class="countdown-bar" id="countdownBar" hidden>
+      <div class="countdown-presets" role="group" aria-label="Countdown presets">
+        <button class="pill-btn" data-preset="300">5m</button>
+        <button class="pill-btn" data-preset="900">15m</button>
+        <button class="pill-btn" data-preset="1500">25m</button>
+        <button class="pill-btn" data-preset="3600">60m</button>
+        <button class="pill-btn" id="customTimeBtn">Custom</button>
+      </div>
+      <div class="countdown-actions">
+        <button class="action-btn action-btn--primary" id="cdToggleBtn">Start</button>
+        <button class="action-btn" id="cdResetBtn">Reset</button>
+      </div>
+    </div>
+
+    <!-- Study controls (visible only in Study mode) -->
+    <div class="study-bar" id="studyBar" hidden>
+      <input
+        type="text"
+        id="studySubjectInput"
+        class="study-input"
+        placeholder="What are you studying?"
+        maxlength="40"
+        aria-label="Study session name"
+      />
+      <div class="countdown-presets" role="group" aria-label="Study durations">
+        <button class="pill-btn" data-study-preset="1500">25m</button>
+        <button class="pill-btn" data-study-preset="3600">60m</button>
+      </div>
+      <div class="countdown-actions">
+        <button class="action-btn action-btn--primary" id="studyToggleBtn" hidden>Pause</button>
+        <button class="action-btn" id="studyStopSaveBtn" hidden>Save &amp; Reset</button>
+        <button class="action-btn" id="studySoundBtn" aria-expanded="false" aria-controls="studySoundPanel">Sound: Off</button>
+        <button class="action-btn" id="studyLogBtn">Log</button>
+      </div>
+    </div>
+
+    <!-- Study Ambient Sound Popover -->
+    <div class="popover-panel popover-panel--study-sound" id="studySoundPanel" hidden role="dialog" aria-label="Study ambient sound">
+      <div class="sound-head">
+        <span class="option-label">Study Ambience</span>
+        <a class="sound-mixer-link" href="/sounds">Full mixer</a>
+      </div>
+      <div class="sound-pills" role="group" aria-label="Ambient sound">
+        <button class="seg-btn is-active" data-study-sound="off">Off</button>
+        <button class="seg-btn" data-study-sound="rain">Rain</button>
+        <button class="seg-btn" data-study-sound="fire">Fire</button>
+        <button class="seg-btn" data-study-sound="brown">Brown</button>
+        <button class="seg-btn" data-study-sound="wind">Night</button>
+      </div>
+      <label class="sound-vol-row">
+        <span class="option-label">Volume</span>
+        <input type="range" id="studySoundVol" min="0" max="100" value="45" />
+      </label>
+    </div>
+  </main>
+
+  <!-- Study Log Modal -->
+  <div class="popover-backdrop" id="studyLogBackdrop" hidden>
+    <div class="popover-panel popover-panel--center popover-panel--log" role="dialog" aria-label="Study log">
+      <div class="log-header">
+        <h2 class="panel-title">Study Log</h2>
+        <span class="log-summary" id="studyLogSummary">0m total</span>
+      </div>
+      <div class="log-list" id="studyLogList"></div>
+      <div class="panel-footer">
+        <button type="button" class="action-btn" id="studyClearLogBtn">Clear</button>
+        <button type="button" class="action-btn action-btn--primary" id="studyLogCloseBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Countdown Modal -->
+  <div class="popover-backdrop" id="customBackdrop" hidden>
+    <form class="popover-panel popover-panel--center" id="customForm">
+      <h2 class="panel-title">Set Countdown</h2>
+      <div class="time-inputs">
+        <label class="time-field">
+          <span>Hours</span>
+          <input type="number" id="inputHours" min="0" max="99" value="0" />
+        </label>
+        <label class="time-field">
+          <span>Minutes</span>
+          <input type="number" id="inputMinutes" min="0" max="59" value="25" />
+        </label>
+        <label class="time-field">
+          <span>Seconds</span>
+          <input type="number" id="inputSeconds" min="0" max="59" value="0" />
+        </label>
+      </div>
+      <div class="panel-footer">
+        <button type="button" class="action-btn" id="customCancelBtn">Cancel</button>
+        <button type="submit" class="action-btn action-btn--primary">Apply</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Options Popover -->
+  <div class="popover-panel popover-panel--options" id="optionsPanel" hidden role="dialog" aria-label="Clock options">
+    <div class="option-row">
+      <span class="option-label">Time Format</span>
+      <div class="segmented" role="group" aria-label="Time format">
+        <button class="seg-btn is-active" data-format="24">24h</button>
+        <button class="seg-btn" data-format="12">12h</button>
+      </div>
+    </div>
+
+    <div class="option-row">
+      <span class="option-label">Theme</span>
+      <div class="segmented" role="group" aria-label="Color theme">
+        <button class="seg-btn is-active" data-theme-choice="noir">Noir</button>
+        <button class="seg-btn" data-theme-choice="slate">Slate</button>
+        <button class="seg-btn" data-theme-choice="ivory">Ivory</button>
+      </div>
+    </div>
+
+    <div class="option-row">
+      <span class="option-label">Alarm Tone</span>
+      <div class="segmented" role="group" aria-label="Alarm tone">
+        <button class="seg-btn is-active" data-ringtone="airtel">Airtel</button>
+        <button class="seg-btn" data-ringtone="nokia">Nokia</button>
+      </div>
+    </div>
+
+    <label class="option-row option-row--toggle">
+      <span class="option-label">Show Seconds</span>
+      <input type="checkbox" class="toggle-input" id="toggleSeconds" checked />
+      <span class="toggle-track" aria-hidden="true"></span>
+    </label>
+
+    <label class="option-row option-row--toggle">
+      <span class="option-label">Show Date</span>
+      <input type="checkbox" class="toggle-input" id="toggleDate" />
+      <span class="toggle-track" aria-hidden="true"></span>
+    </label>
+
+    <label class="option-row option-row--toggle">
+      <span class="option-label">Mechanical Click</span>
+      <input type="checkbox" class="toggle-input" id="toggleSound" />
+      <span class="toggle-track" aria-hidden="true"></span>
+    </label>
+  </div>
+
+  <!-- Bottom Dock -->
+  <footer class="dock" id="dock">
+    <div class="dock-group">
+      <button class="dock-btn is-active" id="modeClockBtn" data-mode="clock">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polyline points="12 7 12 12 15.5 14"></polyline>
+        </svg>
+        <span>Clock</span>
+      </button>
+      <button class="dock-btn" id="modeCountdownBtn" data-mode="countdown">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="10" y1="2" x2="14" y2="2"></line>
+          <line x1="12" y1="14" x2="15" y2="11"></line>
+          <circle cx="12" cy="14" r="8"></circle>
+        </svg>
+        <span>Countdown</span>
+      </button>
+      <button class="dock-btn" id="modeStudyBtn" data-mode="study">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+        </svg>
+        <span>Study</span>
+      </button>
+    </div>
+
+    <div class="dock-group">
+      <a class="dock-btn dock-link" href="/sounds">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+        <span>Sounds</span>
+      </a>
+      <a class="dock-btn dock-link" id="accountDockLink" href="/join">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span>Join</span>
+      </a>
+      <button class="dock-btn" id="fullscreenBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <polyline points="9 21 3 21 3 15"></polyline>
+          <line x1="21" y1="3" x2="14" y2="10"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+        <span>Fullscreen</span>
+      </button>
+      <button class="dock-btn" id="optionsBtn" aria-expanded="false" aria-controls="optionsPanel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span>Options</span>
+      </button>
+    </div>
+  </footer>
+
+  <script src="tavern-convex.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
+
+
