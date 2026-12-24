@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0e0e0f" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>Fire TV Remote — FireDeck</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,6 +18,7 @@
       --ink: #f2f0eb;
       --muted: #8e8c86;
       --accent: #e0a14a;
+      --err: #f87171;
       --sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --serif: "Instrument Serif", Georgia, serif;
       --mono: "Geist Mono", ui-monospace, Menlo, monospace;
@@ -27,7 +29,7 @@
     html, body {
       min-height: 100dvh;
       background:
-        radial-gradient(640px 360px at 50% -140px, rgba(224, 161, 74, 0.12), transparent 65%),
+        radial-gradient(640px 360px at 50% -140px, rgba(224, 161, 74, 0.11), transparent 65%),
         var(--bg);
       color: var(--ink);
       font-family: var(--sans);
@@ -43,14 +45,14 @@
 
     .wrap {
       width: 100%;
-      max-width: 560px;
+      max-width: 440px;
     }
 
     nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 48px;
+      padding-bottom: 56px;
       font-size: 14px;
     }
 
@@ -59,7 +61,6 @@
       text-decoration: none;
       transition: color 140ms ease;
     }
-
     nav a:hover { color: var(--ink); }
     nav .brand { color: var(--ink); font-weight: 500; }
 
@@ -67,54 +68,28 @@
       font-family: var(--serif);
       font-style: italic;
       font-weight: 400;
-      font-size: clamp(42px, 8vw, 58px);
+      font-size: clamp(40px, 8vw, 54px);
       line-height: 1.02;
       letter-spacing: -0.02em;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .lead {
-      font-size: 15px;
-      line-height: 1.65;
+      font-size: 14.5px;
+      line-height: 1.6;
       color: var(--muted);
-      max-width: 48ch;
-      margin-bottom: 32px;
+      margin-bottom: 28px;
     }
 
     .panel {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 18px;
-      padding: 24px;
-      margin-bottom: 24px;
+      padding: 22px;
+      margin-bottom: 20px;
     }
 
-    .primary-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      padding: 16px 20px;
-      border-radius: 12px;
-      background: var(--accent);
-      color: #140f06;
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      transition: transform 100ms ease, filter 140ms ease;
-      margin-bottom: 18px;
-    }
-
-    .primary-btn:hover { filter: brightness(1.06); }
-    .primary-btn:active { transform: scale(0.985); }
-
-    .primary-btn span.url {
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 500;
-      opacity: 0.78;
-    }
+    .hidden { display: none !important; }
 
     .field-label {
       display: block;
@@ -123,30 +98,57 @@
       margin-bottom: 8px;
     }
 
-    .ip-row {
+    .row {
       display: flex;
       gap: 8px;
     }
 
-    .ip-input {
+    .input {
       flex: 1;
-      height: 42px;
-      border-radius: 10px;
+      height: 44px;
+      border-radius: 11px;
       border: 1px solid var(--line);
-      background: #0b0b0c;
+      background: #0a0a0b;
       color: var(--ink);
-      padding: 0 12px;
+      padding: 0 13px;
       font-family: var(--mono);
-      font-size: 13px;
+      font-size: 14px;
+      letter-spacing: 0.18em;
       outline: none;
     }
 
-    .ip-input:focus { border-color: var(--accent); }
+    .input.url {
+      letter-spacing: 0;
+      font-size: 13px;
+    }
 
-    .save-btn {
-      height: 42px;
-      padding: 0 16px;
-      border-radius: 10px;
+    .input:focus { border-color: var(--accent); }
+
+    .btn-primary {
+      height: 44px;
+      padding: 0 18px;
+      border-radius: 11px;
+      border: none;
+      background: var(--accent);
+      color: #140f06;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform 90ms ease, filter 140ms ease;
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-primary.full { width: 100%; height: 48px; font-size: 15px; }
+
+    .btn-ghost {
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 11px;
       border: 1px solid var(--line-strong);
       background: transparent;
       color: var(--ink);
@@ -154,16 +156,39 @@
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
-      transition: background 140ms ease;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.06); }
+
+    .err {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--err);
+      min-height: 18px;
     }
 
-    .save-btn:hover { background: rgba(255, 255, 255, 0.06); }
-
-    .note {
+    .sub-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       margin-top: 14px;
       font-size: 12.5px;
-      line-height: 1.55;
+    }
+
+    .text-btn {
+      background: none;
+      border: none;
       color: var(--muted);
+      font-family: var(--sans);
+      font-size: 12.5px;
+      cursor: pointer;
+      padding: 0;
+    }
+    .text-btn:hover { color: var(--ink); }
+
+    .addr-editor {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
     }
 
     .links {
@@ -174,16 +199,15 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 15px 2px;
+      padding: 14px 2px;
       border-bottom: 1px solid var(--line);
       text-decoration: none;
       color: var(--ink);
       font-size: 14px;
       transition: color 140ms ease;
     }
-
     .link-row:hover { color: var(--accent); }
-    .link-row span.meta { color: var(--muted); font-size: 13px; }
+    .link-row span.meta { color: var(--muted); font-size: 12.5px; }
   </style>
 </head>
 <body>
@@ -194,76 +218,152 @@
     </nav>
 
     <h1>Fire TV Remote</h1>
-    <p class="lead">
-      Opens your self-hosted FireDeck pocket remote directly over home Wi-Fi — no laptop or cloud bridge required.
-    </p>
+    <p class="lead" id="leadText">Enter password to unlock the remote.</p>
 
-    <div class="panel">
-      <a id="openRemote" href="http://192.168.1.4:8765/" class="primary-btn">
-        <span>Open Pocket Remote</span>
-        <span class="url" id="urlLabel">192.168.1.4:8765</span>
-      </a>
+    <!-- Locked Gate -->
+    <div class="panel" id="lockPanel">
+      <label class="field-label" for="pinInput">Password</label>
+      <div class="row">
+        <input id="pinInput" class="input" type="password" inputmode="numeric" autocomplete="off" placeholder="••••••" />
+        <button class="btn-primary" id="unlockBtn" type="button">Unlock</button>
+      </div>
+      <div class="err" id="errMsg"></div>
+    </div>
 
-      <label class="field-label" for="addrInput">Fire TV address (saved in this browser)</label>
-      <div class="ip-row">
-        <input id="addrInput" class="ip-input" type="text" value="http://192.168.1.4:8765/" spellcheck="false" />
-        <button class="save-btn" id="saveBtn" type="button">Update</button>
+    <!-- Unlocked Remote Panel (IP never printed publicly) -->
+    <div class="panel hidden" id="remotePanel">
+      <a id="openRemote" href="#" class="btn-primary full">Open Pocket Remote</a>
+
+      <div class="sub-actions">
+        <button class="text-btn" id="toggleAddrBtn" type="button">Change device address</button>
+        <button class="text-btn" id="lockBtn" type="button">Lock</button>
       </div>
 
-      <p class="note">
-        Make sure your phone or laptop is connected to the same Wi-Fi network as the Fire TV. If the Fire TV changes IP, update the address above.
-      </p>
+      <div class="addr-editor hidden" id="addrEditor">
+        <label class="field-label" for="addrInput">Local Fire TV address (stored only in this browser)</label>
+        <div class="row">
+          <input id="addrInput" class="input url" type="text" placeholder="http://your-tv-ip:8765/" spellcheck="false" autocomplete="off" />
+          <button class="btn-ghost" id="saveAddrBtn" type="button">Save</button>
+        </div>
+      </div>
     </div>
 
     <div class="links">
       <a href="https://github.com/advitxsingh/firedeck" target="_blank" rel="noopener noreferrer" class="link-row">
-        <span>FireDeck source code</span>
+        <span>FireDeck</span>
         <span class="meta">GitHub</span>
       </a>
       <a href="https://advitxsingh.vercel.app" class="link-row">
-        <span>Back to homepage</span>
+        <span>Homepage</span>
         <span class="meta">advitxsingh.vercel.app</span>
       </a>
     </div>
   </div>
 
   <script>
-    const KEY = "firedeck_remote_url";
-    const DEFAULT_URL = "http://192.168.1.4:8765/";
-    const input = document.getElementById("addrInput");
-    const link = document.getElementById("openRemote");
-    const label = document.getElementById("urlLabel");
-    const btn = document.getElementById("saveBtn");
+    const PIN_HASH = "b63551fa2401bccd30c86805b8d34bcea95ff758864ff331a15c985b32e798c2";
+    const SESSION_KEY = "firedeck_unlocked";
+    const ADDR_KEY = "firedeck_remote_url";
+
+    const lockPanel = document.getElementById("lockPanel");
+    const remotePanel = document.getElementById("remotePanel");
+    const leadText = document.getElementById("leadText");
+    const pinInput = document.getElementById("pinInput");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const errMsg = document.getElementById("errMsg");
+    const openRemote = document.getElementById("openRemote");
+    const toggleAddrBtn = document.getElementById("toggleAddrBtn");
+    const addrEditor = document.getElementById("addrEditor");
+    const addrInput = document.getElementById("addrInput");
+    const saveAddrBtn = document.getElementById("saveAddrBtn");
+    const lockBtn = document.getElementById("lockBtn");
 
     function normalize(raw) {
       let s = (raw || "").trim();
-      if (!s) return DEFAULT_URL;
+      if (!s) return "";
       if (!/^https?:\/\//i.test(s)) s = "http://" + s;
       if (!s.endsWith("/")) s += "/";
       return s;
     }
 
-    function apply(url) {
-      const clean = normalize(url);
-      input.value = clean;
-      link.href = clean;
-      label.textContent = clean.replace(/^https?:\/\//i, "").replace(/\/$/, "");
+    function loadSavedAddr() {
+      let saved = "";
+      try { saved = localStorage.getItem(ADDR_KEY) || ""; } catch (e) {}
+      if (saved) {
+        addrInput.value = saved;
+        openRemote.href = saved;
+        addrEditor.classList.add("hidden");
+      } else {
+        openRemote.href = "#";
+        addrEditor.classList.remove("hidden");
+      }
     }
 
-    try { apply(localStorage.getItem(KEY) || DEFAULT_URL); } catch (e) { apply(DEFAULT_URL); }
+    function showUnlocked() {
+      lockPanel.classList.add("hidden");
+      remotePanel.classList.remove("hidden");
+      leadText.textContent = "Unlocked for this session. Connect on your home Wi-Fi.";
+      loadSavedAddr();
+    }
 
-    btn.addEventListener("click", () => {
-      const clean = normalize(input.value);
-      apply(clean);
-      try { localStorage.setItem(KEY, clean); } catch (e) {}
-      btn.textContent = "Saved";
-      setTimeout(() => { btn.textContent = "Update"; }, 1400);
+    function showLocked() {
+      try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+      remotePanel.classList.add("hidden");
+      lockPanel.classList.remove("hidden");
+      leadText.textContent = "Enter password to unlock the remote.";
+      pinInput.value = "";
+      errMsg.textContent = "";
+    }
+
+    async function sha256Hex(str) {
+      const buf = new TextEncoder().encode(str);
+      const digest = await crypto.subtle.digest("SHA-256", buf);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function tryUnlock() {
+      const val = pinInput.value.trim();
+      if (!val) { errMsg.textContent = "Enter the password."; return; }
+      const h = await sha256Hex(val);
+      if (h === PIN_HASH) {
+        try { sessionStorage.setItem(SESSION_KEY, "1"); } catch (e) {}
+        errMsg.textContent = "";
+        showUnlocked();
+      } else {
+        errMsg.textContent = "Incorrect password.";
+        pinInput.value = "";
+        pinInput.focus();
+      }
+    }
+
+    unlockBtn.addEventListener("click", tryUnlock);
+    pinInput.addEventListener("keydown", e => { if (e.key === "Enter") tryUnlock(); });
+    lockBtn.addEventListener("click", showLocked);
+    toggleAddrBtn.addEventListener("click", () => addrEditor.classList.toggle("hidden"));
+
+    saveAddrBtn.addEventListener("click", () => {
+      const clean = normalize(addrInput.value);
+      if (!clean) return;
+      try { localStorage.setItem(ADDR_KEY, clean); } catch (e) {}
+      addrInput.value = clean;
+      openRemote.href = clean;
+      saveAddrBtn.textContent = "Saved";
+      setTimeout(() => { saveAddrBtn.textContent = "Save"; addrEditor.classList.add("hidden"); }, 900);
     });
 
-    input.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") btn.click();
+    addrInput.addEventListener("keydown", e => { if (e.key === "Enter") saveAddrBtn.click(); });
+
+    openRemote.addEventListener("click", e => {
+      if (openRemote.getAttribute("href") === "#") {
+        e.preventDefault();
+        addrEditor.classList.remove("hidden");
+        addrInput.focus();
+      }
     });
+
+    try {
+      if (sessionStorage.getItem(SESSION_KEY) === "1") showUnlocked();
+    } catch (e) {}
   </script>
 </body>
 </html>
-
